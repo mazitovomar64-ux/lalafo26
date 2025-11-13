@@ -1,0 +1,69 @@
+<!--<p>Все категории</p>-->
+
+<!--{% for category in categories %}-->
+<!--<li>-->
+<!--    <p> Название: {{ category.category_name }} </p>-->
+<!--</li>-->
+
+<!--{% endfor %}-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Категории</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Анимация появления карточек */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 min-h-screen flex flex-col items-center py-16">
+
+    <!-- Заголовок -->
+    <h1 class="text-5xl font-extrabold text-indigo-700 mb-12 tracking-wide drop-shadow-lg">
+        💠 Все категории
+    </h1>
+
+    {% if categories %}
+        <!-- Сетка карточек -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 px-8 max-w-7xl w-full">
+            {% for category in categories %}
+                <div class="card bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl shadow-xl p-8 hover:scale-105 transition-transform duration-300 hover:shadow-2xl">
+
+                    <!-- Иконка (рандомный градиентный круг) -->
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-indigo-400 to-pink-500 flex items-center justify-center text-white text-2xl font-bold shadow-md">
+                        {{ category.category_name|first|upper }}
+                    </div>
+
+                    <!-- Название категории -->
+                    <h2 class="text-xl font-semibold text-indigo-800 text-center mb-2">
+                        {{ category.category_name }}
+                    </h2>
+
+                    <!-- Подпись -->
+                    <p class="text-gray-600 text-sm text-center">
+                        Коллекция идей и вдохновения ✨
+                    </p>
+
+                    <!-- Кнопка -->
+                    <div class="mt-6 flex justify-center">
+                        <a href="#" class="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-medium rounded-full shadow-lg transition-colors">
+                            Открыть
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-gray-600 text-lg mt-10">
+            😔 Категорий пока нет.
+        </div>
+    {% endif %}
+</body>
+</html>
